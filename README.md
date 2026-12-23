@@ -4,7 +4,6 @@
 * Backend: https://interview-slot-management-system-api-1.onrender.com
 * Health check: https://interview-slot-management-system-api-1.onrender.com/api/health
 * Swagger UI: https://interview-slot-management-system-api-1.onrender.com/swagger-ui.html
-* **GitHub repository:** https://github.com/jhansigadiraju2006/Interview_Slot_Management_System_api
 
 > Hosted on Render's free tier: after ~15 minutes idle the first request can take 30-60 seconds while the service wakes up.
 
@@ -41,8 +40,6 @@ Send `Authorization: Bearer <token>` on every protected call. Dates `yyyy-MM-dd`
 |---|---|---|---|
 | GET | `/api/health` | public | Health check |
 | GET | `/` | public | Health check (same as /api/health) |
-| GET | `/swagger-ui.html` | public | Swagger UI (interactive API docs) |
-| GET | `/v3/api-docs` | public | OpenAPI JSON |
 | POST | `/api/auth/register` | public | `{name,email,password,role}` → token |
 | POST | `/api/auth/login` | public | `{email,password}` → token |
 | GET | `/api/auth/me` | any | Current user |
@@ -56,6 +53,8 @@ Send `Authorization: Bearer <token>` on every protected call. Dates `yyyy-MM-dd`
 | GET | `/api/bookings/my/active` | CANDIDATE | Current active booking (404 if none) |
 | DELETE | `/api/bookings/{id}` | CANDIDATE | Cancel own active booking, frees the slot |
 | GET | `/api/bookings?status=ACTIVE` | RECRUITER | All candidate bookings (status optional) |
+
+API docs (public): Swagger UI at `/swagger-ui.html`, OpenAPI JSON at `/v3/api-docs`.
 
 Error format: `{ "timestamp", "status", "error", "message" }`
 
@@ -87,12 +86,14 @@ erDiagram
 
 ## Run Locally
 ```bash
+cd interview-slot-backend
+
 # 1. MongoDB (Docker) – or use your Atlas URI
 docker compose up -d
 
 # 2. Environment (Linux/macOS)
 export JWT_SECRET="change-this-to-a-long-random-string-of-at-least-32-chars"
-export MONGODB_URI="mongodb://localhost:27017/interview_slot_db"
+export MONGODB_URI="mongodb://localhost:27018/interview_slot_db"
 #   Windows PowerShell:  $env:JWT_SECRET="..." ; $env:MONGODB_URI="..."
 
 # 3. Build and run (JDK 21 + Maven 3.9+)
